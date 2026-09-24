@@ -1,7 +1,7 @@
 <!-- nnw-theme-identity:start -->
-# NetNewsWire Theme Template
+# Soft Paper Reader
 
-A complete, self-guided workspace for creating and publishing a NetNewsWire theme.
+A NetNewsWire theme by [Jack](https://github.com/na2rboy).
 <!-- nnw-theme-identity:end -->
 
 The starter gives you:
