@@ -113,7 +113,7 @@ body {
 
 .article-header h1 {
   color: var(--title);
-  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  font-size: 1.35em;          /* 1.35x the reader's body size (header carries the size class) */
   font-weight: 800;
   letter-spacing: -0.012em;
   line-height: 1.15;
@@ -144,11 +144,11 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-.articleBody h1 { color: var(--h1); font-size: 1.75em; font-weight: 900; margin-top: 2em; }
-.articleBody h2 { color: var(--h2); font-size: 1.5em; font-weight: 700; margin-top: 1.9em; }
-.articleBody h3 { color: var(--h3); font-size: 1.3em; font-weight: 700; margin-top: 1.7em; }
-.articleBody h4 { color: var(--h4); font-size: 1.15em; font-weight: 600; margin-top: 1.5em; }
-.articleBody h5 { color: var(--h5); font-size: 1.05em; font-weight: 600; margin-top: 1.4em; }
+.articleBody h1 { color: var(--h1); font-size: 1.25em; font-weight: 900; margin-top: 1.9em; }
+.articleBody h2 { color: var(--h2); font-size: 1.12em; font-weight: 700; margin-top: 1.8em; }
+.articleBody h3 { color: var(--h3); font-size: 1.05em; font-weight: 700; margin-top: 1.6em; }
+.articleBody h4 { color: var(--h4); font-size: 1em; font-weight: 600; margin-top: 1.5em; }
+.articleBody h5 { color: var(--h5); font-size: 1em; font-weight: 600; margin-top: 1.4em; }
 .articleBody h6 { color: var(--muted); font-size: 1em; font-weight: 600; margin-top: 1.4em; }
 
 a {
@@ -274,5 +274,4 @@ th {
 
 @media (max-width: 34rem) {
   body { padding: 1.1rem; }
-  .article-header h1 { font-size: 1.85rem; }
 }
