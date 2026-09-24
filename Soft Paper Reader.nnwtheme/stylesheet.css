@@ -1,67 +1,76 @@
-/* Start here: these variables define most of the theme's visual character. */
+/* Soft Paper Reader — NetNewsWire theme
+   Palette from Soft Paper v1.2.1 by Nick Milo (Rosé Pine Dawn–style cream in light,
+   Catppuccin Frappé in dark). Light-mode body text is a soft black, not the
+   theme's purple-grey. Muted text is derived: body text blended 75% over the canvas. */
 :root {
   color-scheme: light dark;
-  --canvas: #f7f5f0;
-  --text: #272622;
-  --muted: #6e6a61;
-  --accent: #2f6655;
-  --rule: #d8d2c6;
-  --code-surface: #ebe7de;
-  --measure: 42rem;
-  --body-font: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  --display-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --code-font: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --canvas: #eee6dd;          /* --ctp-base */
+  --text: #3a3a3a;            /* soft black override, 9.2:1 */
+  --muted: #676563;           /* derived, 4.7:1 */
+  --link: #1a7da4;            /* --ctp-sapphire, 3.8:1 (Jack's pick over blue #286983, 4.9:1) */
+  --link-hover: #286983;      /* --ctp-blue */
+  --title: #3a3a3a;           /* inline title = body text */
+  /* Headings: Soft Paper's colors darkened 10-20% toward black to about 3.5:1
+     (originals #ba7184 / #dd7f67 / #6e9a8d / #5ba57b / #9a85ae ran 2.3-2.9:1). */
+  --h1: #a86677;              /* rose */
+  --h2: #b06552;              /* coral */
+  --h3: #5b8075;              /* teal */
+  --h4: #498563;              /* green */
+  --h5: #847296;              /* lavender */
+  --quote-rule: #1a7da4;      /* --ctp-accent (sapphire) */
+  --quote-surface: #e6dbd1;   /* --ctp-mantle */
+  --code-surface: #ddd0c6;    /* --ctp-crust */
+  --highlight: #e8d6bf;       /* yellow at 20% over base, flattened */
+  --rule: #d1c9c2;            /* --ctp-surface1 */
+  --rule-strong: #cac1b9;     /* --ctp-surface2 */
+  --measure: 40rem;
+  --body-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --display-font: "Source Serif 4", "Source Serif Pro", ui-serif, "New York", Georgia, serif;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --code-font: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas: #1e201e;
-    --text: #ece9e1;
-    --muted: #aaa69d;
-    --accent: #8fc9b4;
-    --rule: #41453f;
-    --code-surface: #292c29;
+    --canvas: #303446;
+    --text: #c6ceef;
+    --muted: #a0a8c5;         /* derived, 5.2:1 */
+    --link: #0ad1d0;          /* --sp-teal-link, 6.5:1 */
+    --link-hover: #11b7c5;
+    --title: #c6ceef;
+    --h1: #e78284;
+    --h2: #ef9f76;
+    --h3: #0ad1d0;
+    --h4: #67c48f;
+    --h5: #bb93d6;
+    --quote-rule: #11b7c5;
+    --quote-surface: #292c3c;
+    --code-surface: #232634;
+    --highlight: #4f5044;
+    --rule: #51566c;
+    --rule-strong: #62677e;
   }
 }
 
 /* iOS replaces this with the reader's Dynamic Type size. macOS leaves the macro
-   literal, so the declaration is invalid there and is dropped — no platform query
-   needed, and none wanted: desktop WebKit lacks -webkit-touch-callout, so such a
-   query previews false. See `npx nnw-theme@1 guide theme-format`. */
+   literal, so the declaration is invalid there and is dropped. */
 :root {
   font-size: [[font-size]]px;
   -webkit-text-size-adjust: none;
 }
 
-/* macOS applies one of these to the text_size_class element; inert on iOS.
-   NetNewsWire emits the capital-L spellings, its own themes select lowercase. */
-.smallText {
-  font-size: 14px;
-}
-
-.mediumText {
-  font-size: 16px;
-}
-
-.largeText {
-  font-size: 18px;
-}
-
-.xlargeText,
-.xLargeText {
-  font-size: 20px;
-}
-
-.xxlargeText,
-.xxLargeText {
-  font-size: 22px;
-}
+/* macOS text-size classes (both spellings; NetNewsWire emits the capital L). */
+.smallText { font-size: 14px; }
+.mediumText { font-size: 16px; }
+.largeText { font-size: 18px; }
+.xlargeText, .xLargeText { font-size: 20px; }
+.xxlargeText, .xxLargeText { font-size: 22px; }
 
 html {
   background: var(--canvas);
   color: var(--text);
   font-family: var(--body-font);
-  line-height: 1.62;
+  line-height: 1.6;
   overflow-wrap: break-word;
   text-rendering: optimizeLegibility;
 }
@@ -76,168 +85,181 @@ body {
   max-width: var(--measure);
 }
 
+/* Header: feed, title, byline, date */
 .article-header {
   border-bottom: 1px solid var(--rule);
   margin-bottom: 2rem;
-  padding-bottom: 1.4rem;
+  padding-bottom: 1.25rem;
 }
 
 .feed {
   align-items: center;
   color: var(--muted);
   display: inline-flex;
-  font-family: var(--display-font);
-  font-size: 0.82em;
-  font-weight: 650;
-  gap: 0.55rem;
-  letter-spacing: 0.035em;
+  font-family: var(--ui-font);
+  font-size: 0.78em;
+  font-weight: 600;
+  gap: 0.5rem;
+  letter-spacing: 0.06em;
   text-decoration: none;
   text-transform: uppercase;
 }
 
 .feed-icon {
   border-radius: 22%;
-  height: 1.6rem;
-  width: 1.6rem;
+  height: 1.5rem;
+  width: 1.5rem;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--display-font);
-  line-height: 1.14;
-  text-wrap: balance;
+.article-header h1 {
+  color: var(--title);
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+  margin: 0.9rem 0 0.6rem;
 }
 
-h1 {
-  font-size: clamp(2rem, 8vw, 3.75rem);
-  letter-spacing: -0.035em;
-  margin: 1rem 0 0.75rem;
-}
-
-h1 a {
+.article-header h1 a {
   color: inherit;
   text-decoration: none;
-}
-
-h2 {
-  font-size: 1.55em;
-  margin-top: 2.1em;
-}
-
-h3 {
-  font-size: 1.2em;
-  margin-top: 1.8em;
 }
 
 .byline,
 .dateline {
   color: var(--muted);
   display: inline;
-  font-family: var(--display-font);
-  font-size: 0.9em;
+  font-family: var(--ui-font);
+  font-size: 0.88em;
 }
 
 .dateline::before {
   content: " · ";
 }
 
+/* Body headings: Soft Paper's rose / coral / teal trio */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--display-font);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.articleBody h1 { color: var(--h1); font-size: 1.75em; font-weight: 900; margin-top: 2em; }
+.articleBody h2 { color: var(--h2); font-size: 1.5em; font-weight: 700; margin-top: 1.9em; }
+.articleBody h3 { color: var(--h3); font-size: 1.3em; font-weight: 700; margin-top: 1.7em; }
+.articleBody h4 { color: var(--h4); font-size: 1.15em; font-weight: 600; margin-top: 1.5em; }
+.articleBody h5 { color: var(--h5); font-size: 1.05em; font-weight: 600; margin-top: 1.4em; }
+.articleBody h6 { color: var(--muted); font-size: 1em; font-weight: 600; margin-top: 1.4em; }
+
 a {
-  color: var(--accent);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.14em;
+  color: var(--link);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.16em;
 }
 
 a:hover {
-  text-decoration-thickness: 0.13em;
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
 }
 
-p,
-ul,
-ol,
-blockquote,
-pre,
-table,
-figure {
-  margin-block: 1.25em;
+strong, b { font-weight: 700; }
+
+mark {
+  background: var(--highlight);
+  border-radius: 0.2em;
+  color: inherit;
+  padding: 0 0.15em;
+}
+
+p, ul, ol, blockquote, pre, table, figure {
+  margin-block: 1.15em;
+}
+
+li + li { margin-top: 0.3em; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule-strong);
+  margin: 2.5em 0;
 }
 
 blockquote {
-  border-left: 0.2rem solid var(--accent);
-  color: var(--muted);
-  font-size: 1.05em;
+  background: var(--quote-surface);
+  border-left: 3px solid var(--quote-rule);
+  border-radius: 0 0.4rem 0.4rem 0;
   margin-inline: 0;
-  padding-left: 1.25rem;
+  padding: 0.7em 1.1em;
 }
 
-code,
-pre {
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+
+code, pre {
   font-family: var(--code-font);
-  font-size: 0.88em;
+  font-size: 0.86em;
 }
 
 code {
   background: var(--code-surface);
   border-radius: 0.25rem;
-  padding: 0.12em 0.3em;
+  padding: 0.12em 0.32em;
 }
 
 pre {
   background: var(--code-surface);
   border-radius: 0.5rem;
+  line-height: 1.5;
   overflow-x: auto;
-  padding: 1rem;
+  padding: 1rem 1.1rem;
 }
 
 pre code {
   background: transparent;
+  font-size: 1em;
   padding: 0;
 }
 
-img,
-video,
-audio,
-iframe {
+img, video, audio, iframe {
   height: auto;
   max-width: 100%;
 }
 
-figure {
-  margin-inline: 0;
-}
+img { border-radius: 0.3rem; }
+
+figure { margin-inline: 0; }
 
 figcaption {
   color: var(--muted);
-  font-family: var(--display-font);
+  font-family: var(--ui-font);
   font-size: 0.82em;
   margin-top: 0.45rem;
 }
 
-.nnw-overflow {
-  overflow-x: auto;
-}
+.nnw-overflow { overflow-x: auto; }
 
 table {
   border-collapse: collapse;
-  font-family: var(--display-font);
+  font-family: var(--ui-font);
   font-size: 0.9em;
   width: 100%;
 }
 
-th,
-td {
+th, td {
   border-bottom: 1px solid var(--rule);
-  padding: 0.6rem 0.75rem;
+  padding: 0.55rem 0.75rem;
   text-align: left;
   vertical-align: top;
 }
 
+th {
+  border-bottom-color: var(--rule-strong);
+  font-weight: 600;
+}
+
 .article-footer {
   border-top: 1px solid var(--rule);
-  font-family: var(--display-font);
+  font-family: var(--ui-font);
   font-size: 0.85em;
   margin-top: 3rem;
   padding-top: 1.25rem;
@@ -246,16 +268,11 @@ td {
 .newsfoot-footnote-popover,
 .newsfoot-footnote-popover-arrow {
   background: var(--canvas);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   color: var(--text);
 }
 
 @media (max-width: 34rem) {
-  body {
-    padding: 1.1rem;
-  }
-
-  h1 {
-    font-size: 2rem;
-  }
+  body { padding: 1.1rem; }
+  .article-header h1 { font-size: 1.85rem; }
 }
