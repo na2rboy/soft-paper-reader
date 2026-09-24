@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>ThemeIdentifier</key>
-	<string>com.example.starter</string>
+	<string>io.github.na2rboy.soft-paper-reader</string>
 	<key>Name</key>
-	<string>Starter</string>
+	<string>Soft Paper Reader</string>
 	<key>CreatorHomePage</key>
-	<string>https://example.com</string>
+	<string>https://github.com/na2rboy</string>
 	<key>CreatorName</key>
-	<string>Theme Author</string>
+	<string>Jack</string>
 	<key>Version</key>
 	<integer>1</integer>
 </dict>
