@@ -1,7 +1,7 @@
 <!-- nnw-theme-identity:start -->
 # Soft Paper Reader
 
-A NetNewsWire theme by [Jack](https://github.com/na2rboy).
+A NetNewsWire theme by [na2rboy](https://github.com/na2rboy).
 <!-- nnw-theme-identity:end -->
 
 A calm reading theme for [NetNewsWire](https://netnewswire.com). It uses
