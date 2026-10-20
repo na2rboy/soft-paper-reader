@@ -22,7 +22,7 @@ Download the ZIP from the latest release, unzip it, and double-click
 `Soft Paper Reader.nnwtheme`. NetNewsWire asks whether to add the theme; then choose
 it under **Settings → General → Article Theme**.
 
-To build the ZIP yourself, run `npx nnw-theme@1 package` (Node.js required). It
+To build the ZIP yourself, run `npx nnw-theme@2 package` (Node.js required). It
 writes the ZIP to `dist/`.
 
 ## Working on the theme
@@ -31,9 +31,9 @@ The theme is the `Soft Paper Reader.nnwtheme` folder. Almost all of the design
 lives in `stylesheet.css`, with the colors as named variables at the top.
 
 ```sh
-npx nnw-theme@1 preview   # live preview gallery that rebuilds on save
-npx nnw-theme@1 check     # test every light/dark, Mac/iPhone/iPad case and build the ZIP
-npx nnw-theme@1 bump      # increase the version before a release
+npx nnw-theme@2 preview   # live preview gallery that rebuilds on save
+npx nnw-theme@2 check     # test every light/dark, Mac/iPhone/iPad case and build the ZIP
+npx nnw-theme@2 bump      # increase the version before a release
 ```
 
 Releases are made from **Actions → Publish theme → Run workflow**. See
