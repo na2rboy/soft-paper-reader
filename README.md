@@ -4,6 +4,10 @@
 A NetNewsWire theme by [Jack](https://github.com/na2rboy).
 <!-- nnw-theme-identity:end -->
 
+Based on [Soft Paper](https://github.com/nickmilo/soft-paper), the Obsidian theme
+by [Nick Milo](https://github.com/nickmilo). Its colors come from Soft Paper; the
+layout and typography are adapted for reading articles in NetNewsWire.
+
 The starter gives you:
 
 - guided setup that creates and personalizes the theme;

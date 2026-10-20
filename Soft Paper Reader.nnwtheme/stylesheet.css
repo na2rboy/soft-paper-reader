@@ -1,6 +1,7 @@
 /* Soft Paper Reader — NetNewsWire theme
-   Palette from Soft Paper v1.2.1 by Nick Milo (Rosé Pine Dawn–style cream in light,
-   Catppuccin Frappé in dark). Light-mode body text is a soft black, not the
+   Palette from Soft Paper v1.2.1, the Obsidian theme by Nick Milo
+   (https://github.com/nickmilo/soft-paper): Rosé Pine Dawn–style cream in light,
+   Catppuccin Frappé in dark. Light-mode body text is a soft black, not the
    theme's purple-grey. Muted text is derived: body text blended 75% over the canvas. */
 :root {
   color-scheme: light dark;
