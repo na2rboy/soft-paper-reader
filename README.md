@@ -15,6 +15,8 @@ soft black text in light mode, and Catppuccin Frappé blue-grey in dark mode.
   to read against the paper.
 - Light and dark appearance follow the system setting automatically.
 - Text size follows NetNewsWire's font size setting.
+- In NetNewsWire 7.3 and later, an article's main image, audio or video appears
+  above the text, and the rest of its attached media follows it.
 
 ## Install
 
@@ -29,6 +31,8 @@ writes the ZIP to `dist/`.
 
 The theme is the `Soft Paper Reader.nnwtheme` folder. Almost all of the design
 lives in `stylesheet.css`, with the colors as named variables at the top.
+NetNewsWire 7.3 and later read `template7.3.html`, which adds the media tags;
+older versions read `template.html`. Keep the two templates in step.
 
 ```sh
 npx nnw-theme@2 preview   # live preview gallery that rebuilds on save

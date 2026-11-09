@@ -237,6 +237,21 @@ figcaption {
   margin-top: 0.45rem;
 }
 
+/* NetNewsWire 7.3 media (template7.3.html): the lead image or player above the
+   body, the other enclosures below it. Captions match figure captions. */
+.nnw-primary-image-caption,
+.nnw-enclosure-caption {
+  color: var(--muted);
+  font-family: var(--ui-font);
+  font-size: 0.82em;
+  margin-top: 0.45rem;
+}
+
+.nnw-enclosure iframe {
+  border: 0;
+  border-radius: 0.3rem;
+}
+
 .nnw-overflow { overflow-x: auto; }
 
 table {
