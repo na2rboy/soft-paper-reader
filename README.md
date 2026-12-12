@@ -25,8 +25,9 @@ soft black text in light mode, and Catppuccin Frappé blue-grey in dark mode.
   column, WordPress and Ghost galleries become rows of tiles, Substack embedded
   posts and Ghost link previews become quiet cards, and web-only buttons and
   subscribe forms are hidden.
-- Long lines in code boxes wrap instead of scrolling sideways, so a prompt or a
-  command shared in an article can be read in full.
+- Code boxes keep long lines whole, as code needs, but never hide them: a soft
+  shadow marks an edge with more text beyond it, and on the Mac a slim scrollbar
+  stays visible.
 - Untitled posts, such as Mastodon posts, show the date in place of a title.
 
 ## Install

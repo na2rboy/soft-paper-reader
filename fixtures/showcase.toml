@@ -2,7 +2,8 @@
 # (npx nnw-theme@2 screenshot --fixture showcase --card --promote).
 # Text is synthetic. media/hills.jpg is an original drawing made for this theme,
 # 0BSD like the theme.
-# It also checks a code box with a line too long for the column, which wraps,
+# It also checks a code box with a line too long for the column, which scrolls
+# with a visible scrollbar and edge shadow,
 # and a footnote.
 title = "An Evening Walk Above the Valley"
 preferred_link = "https://example.org/2026/12/evening-walk"
