@@ -138,6 +138,29 @@ body {
   content: " · ";
 }
 
+.byline:empty + .dateline::before {
+  content: none;
+}
+
+/* An untitled post (Mastodon and the like): no empty title, and the date
+   stands in for it. */
+.article-header h1:has(> a:empty) {
+  display: none;
+}
+
+.dateline.articleDatelineTitle {
+  color: var(--title);
+  display: block;
+  font-family: var(--display-font);
+  font-size: 1.1em;
+  font-weight: 700;
+  margin-top: 0.9rem;
+}
+
+.dateline.articleDatelineTitle::before {
+  content: none;
+}
+
 /* Body headings: Soft Paper's rose / coral / teal trio */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--display-font);
@@ -230,6 +253,173 @@ img { border-radius: 0.3rem; }
 
 figure { margin-inline: 0; }
 
+/* Publisher markup with fixed pixel widths, like WordPress's resized images and
+   classic captions (style="width: 1034px"), stays inside the column. */
+.articleBody [style*="width"],
+.articleBody figure {
+  max-width: 100%;
+}
+
+/* WordPress's alignment classes: small images sit beside the text they belong to. */
+.articleBody .alignleft {
+  float: left;
+  margin: 0.3em 1.2em 0.8em 0;
+  max-width: 45%;
+}
+
+.articleBody .alignright {
+  float: right;
+  margin: 0.3em 0 0.8em 1.2em;
+  max-width: 45%;
+}
+
+.articleBody .aligncenter {
+  margin-inline: auto;
+}
+
+/* A paragraph holds its own floated image, so the next block starts below it. */
+.articleBody p:has(> .alignleft, > .alignright) {
+  display: flow-root;
+}
+
+/* WordPress galleries: a row of tiles instead of a stack of full-width images. */
+.articleBody .wp-block-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.articleBody .wp-block-gallery > figure {
+  flex: 1 1 6rem;
+  margin: 0;
+}
+
+.articleBody .wp-block-gallery.is-cropped > figure img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.articleBody .wp-block-gallery > figcaption {
+  flex-basis: 100%;
+}
+
+.articleBody h1, .articleBody h2, .articleBody h3,
+.articleBody h4, .articleBody h5, .articleBody h6,
+.articleBody hr, .articleBody figure:not([style*="float"]) {
+  clear: both;
+}
+
+/* Substack: hide the web page's image buttons and the subscribe form, which do
+   nothing in a reader, and show an embedded post as a quiet card. */
+.articleBody .image-link-expand,
+.articleBody .subscription-widget form {
+  display: none;
+}
+
+.articleBody a.embedded-post {
+  background: var(--quote-surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  color: var(--text);
+  display: block;
+  font-family: var(--ui-font);
+  padding: 0.9em 1.1em;
+  text-decoration: none;
+}
+
+.articleBody a.embedded-post:hover { border-color: var(--rule-strong); }
+
+.articleBody .embedded-post-header {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 0.8em;
+  gap: 0.5em;
+}
+
+.articleBody .embedded-post-publication-logo {
+  height: 1.5em;
+  width: 1.5em;
+}
+
+.articleBody .embedded-post-title {
+  font-family: var(--display-font);
+  font-size: 1.1em;
+  font-weight: 700;
+  margin: 0.4em 0 0.2em;
+}
+
+.articleBody .embedded-post-body { font-size: 0.9em; }
+
+.articleBody .embedded-post-cta { color: var(--link); font-size: 0.85em; font-weight: 600; }
+
+.articleBody .embedded-post-meta { color: var(--muted); font-size: 0.78em; margin-top: 0.3em; }
+
+/* Ghost: bookmark cards like Substack's embedded posts, galleries as rows of
+   tiles, callouts as a soft box, and no dead toggle button. */
+.articleBody .kg-bookmark-container {
+  background: var(--quote-surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  color: var(--text);
+  display: block;
+  font-family: var(--ui-font);
+  padding: 0.9em 1.1em;
+  text-decoration: none;
+}
+
+.articleBody .kg-bookmark-container:hover { border-color: var(--rule-strong); }
+
+.articleBody .kg-bookmark-title {
+  font-family: var(--display-font);
+  font-weight: 700;
+}
+
+.articleBody .kg-bookmark-description {
+  color: var(--muted);
+  font-size: 0.85em;
+  margin-top: 0.25em;
+}
+
+.articleBody .kg-gallery-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.articleBody .kg-gallery-image {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.articleBody .kg-gallery-image img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.articleBody .kg-callout-card {
+  background: var(--quote-surface);
+  border-radius: 0.5rem;
+  display: flex;
+  gap: 0.6em;
+  padding: 0.8em 1.1em;
+}
+
+.articleBody .kg-toggle-card-icon { display: none; }
+
+.articleBody .kg-toggle-heading-text { margin-top: 0; }
+
+.wp-caption-text {
+  color: var(--muted);
+  font-family: var(--ui-font);
+  font-size: 0.82em;
+  margin-top: 0.45rem;
+}
+
 figcaption {
   color: var(--muted);
   font-family: var(--ui-font);
@@ -280,6 +470,23 @@ th {
   margin-top: 3rem;
   padding-top: 1.25rem;
 }
+
+/* Footnote markers: a small paper-colored pill that sits against its word. */
+a.footnote {
+  background: var(--code-surface);
+  color: var(--text);
+  font-family: var(--ui-font);
+  font-weight: 600;
+  margin-left: 0.12em;
+  padding: 0.12em 0.45em;
+}
+
+a.footnote:hover {
+  background: var(--rule-strong);
+  color: var(--text);
+}
+
+.spr-nowrap { white-space: nowrap; }
 
 .newsfoot-footnote-popover,
 .newsfoot-footnote-popover-arrow {

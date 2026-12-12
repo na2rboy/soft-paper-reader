@@ -17,6 +17,15 @@ soft black text in light mode, and Catppuccin Frappé blue-grey in dark mode.
 - Text size follows NetNewsWire's font size setting.
 - In NetNewsWire 7.3 and later, an article's main image, audio or video appears
   above the text, and the rest of its attached media follows it.
+- Footnotes open as popovers, including WordPress's own footnotes and the Modern
+  Footnotes plugin, which NetNewsWire doesn't handle on its own, and Substack and
+  WordPress footnotes synced through FreshRSS. Each footnote number stays on the
+  line of the word it belongs to.
+- Publisher layouts are tidied: wide WordPress images and captions stay in the
+  column, WordPress and Ghost galleries become rows of tiles, Substack embedded
+  posts and Ghost link previews become quiet cards, and web-only buttons and
+  subscribe forms are hidden.
+- Untitled posts, such as Mastodon posts, show the date in place of a title.
 
 ## Install
 
@@ -32,7 +41,13 @@ writes the ZIP to `dist/`.
 The theme is the `Soft Paper Reader.nnwtheme` folder. Almost all of the design
 lives in `stylesheet.css`, with the colors as named variables at the top.
 NetNewsWire 7.3 and later read `template7.3.html`, which adds the media tags;
-older versions read `template.html`. Keep the two templates in step.
+older versions read `template.html`. Keep the two templates in step, including
+the footnote script at the end of each.
+
+`fixtures/` holds test articles modeled on WordPress, Ghost, Substack, Medium,
+Mastodon, a podcast and Media RSS. The WordPress and Substack ones are also checked
+as FreshRSS and Miniflux deliver them, and both require footnote numbers to stay
+with their word.
 
 ```sh
 npx nnw-theme@2 preview   # live preview gallery that rebuilds on save

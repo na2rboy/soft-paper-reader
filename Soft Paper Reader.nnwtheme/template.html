@@ -16,3 +16,99 @@
     <a href="[[external_link]]">[[external_link_label]]</a>
   </footer>
 </main>
+
+<!--
+  Footnote adapter. NetNewsWire turns Multimarkdown, Jetpack and Substack footnotes
+  into popovers on its own. This adds the formats it misses:
+  - FreshRSS (before NetNewsWire 7.3) renames every id and class to data-sanitized-*,
+    so references point at nothing. Put the names back where nothing collides.
+  - WordPress's own footnotes (sup > a pointing at an li in the article's note list).
+  - The Modern Footnotes plugin, whose note is a tooltip span beside the marker.
+  Each becomes an a.footnote pointing at a hidden copy of its note, without the
+  return arrow, so the popover shows just the note. Last, every footnote number is
+  kept on the same line as its word. Runs only with Article JavaScript on; with it
+  off the article reads as the publisher sent it.
+-->
+<script>
+(() => {
+  const body = document.querySelector(".articleBody");
+  if (!body) return;
+
+  for (const element of body.querySelectorAll("[data-sanitized-id]")) {
+    const id = element.dataset.sanitizedId;
+    if (id && !element.id && !document.getElementById(id)) element.id = id;
+  }
+  for (const element of body.querySelectorAll("[data-sanitized-class]")) {
+    if (!element.getAttribute("class")) element.setAttribute("class", element.dataset.sanitizedClass);
+  }
+
+  const notes = document.createElement("div");
+  notes.hidden = true;
+  let count = 0;
+
+  function makeFootnote(reference, source, hide) {
+    const copy = source.cloneNode(true);
+    for (const link of copy.querySelectorAll("a")) {
+      const text = link.textContent.trim();
+      if (/^[↩↪↑]︎?$/.test(text) || /jump to footnote reference/i.test(link.getAttribute("aria-label") || "")) link.remove();
+    }
+    for (const element of copy.querySelectorAll("[id]")) element.removeAttribute("id");
+    if (!copy.textContent.trim()) return;
+    const note = document.createElement("div");
+    do note.id = `spr-note-${++count}`; while (document.getElementById(note.id));
+    note.append(...copy.childNodes);
+    notes.append(note);
+    reference.setAttribute("href", `#${note.id}`);
+    reference.classList.add("footnote");
+    if (hide) hide.hidden = true;
+  }
+
+  // WordPress core footnotes. Hashes starting with fn or footnote are left to
+  // NetNewsWire, which already handles them.
+  for (const reference of body.querySelectorAll("sup > a[href*='#']")) {
+    if (reference.classList.contains("footnote")) continue;
+    let id;
+    try { id = decodeURIComponent(new URL(reference.href).hash.slice(1)); } catch (_) { continue; }
+    if (!id || /^(fn|footnote)/.test(id)) continue;
+    const target = document.getElementById(id);
+    if (!target || !body.contains(target) || target.contains(reference) || target.tagName !== "LI") continue;
+    makeFootnote(reference, target);
+  }
+
+  // Modern Footnotes.
+  for (const reference of body.querySelectorAll("sup.modern-footnotes-footnote > a[aria-describedby]")) {
+    const target = document.getElementById(reference.getAttribute("aria-describedby"));
+    if (target && body.contains(target)) makeFootnote(reference, target, target);
+  }
+
+  if (notes.childElementCount) body.append(notes);
+
+  // Keep each marker on the line of the word it annotates. NetNewsWire marks its
+  // own formats (sup > a and Substack anchors) after this script runs, so find
+  // those by their shape. A word inside a plain span, as Substack writes it, is
+  // moved out of the span to sit with its marker.
+  function keepWithWord() {
+    for (const marker of body.querySelectorAll("a.footnote, sup > a[href*='#'], a[id^='footnote-anchor-']")) {
+      if (marker.closest(".spr-nowrap")) continue;
+      const box = marker.parentElement.matches("sup") && marker.parentElement.childElementCount === 1 ? marker.parentElement : marker;
+      let before = box.previousSibling;
+      if (before && before.nodeType === Node.ELEMENT_NODE && before.matches("span:not([class], [id], [style])") && before.lastChild?.nodeType === Node.TEXT_NODE) {
+        before = before.lastChild;
+      }
+      if (!before || before.nodeType !== Node.TEXT_NODE) continue;
+      const word = before.data.match(/\S{1,30}$/);
+      if (!word) continue;
+      const tail = word.index ? before.splitText(word.index) : before;
+      const span = document.createElement("span");
+      span.className = "spr-nowrap";
+      box.before(span);
+      span.append(tail, box);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", keepWithWord);
+  } else {
+    keepWithWord();
+  }
+})();
+</script>
