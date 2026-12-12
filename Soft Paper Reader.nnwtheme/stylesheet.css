@@ -235,7 +235,12 @@ pre {
   border-radius: 0.5rem;
   line-height: 1.5;
   overflow-x: auto;
+  overflow-wrap: anywhere;
   padding: 1rem 1.1rem;
+  /* Wrap long lines instead of scrolling sideways: feeds often put prose,
+     like an AI prompt, in a code box, and a hidden sideways scroll is easy
+     to miss. Indentation is kept. */
+  white-space: pre-wrap;
 }
 
 pre code {

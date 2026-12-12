@@ -1,0 +1,42 @@
+# Soft Paper Reader's own showcase article, used for the marketplace card
+# (npx nnw-theme@2 screenshot --fixture showcase --card --promote).
+# Text is synthetic. media/hills.jpg is an original drawing made for this theme,
+# 0BSD like the theme.
+# It also checks a code box with a line too long for the column, which wraps,
+# and a footnote.
+title = "An Evening Walk Above the Valley"
+preferred_link = "https://example.org/2026/12/evening-walk"
+external_link = "https://example.org/2026/12/evening-walk"
+external_link_label = "Read on The Margin"
+external_link_stripped = "example.org"
+feed_link = "https://example.org/"
+feed_link_title = "The Margin"
+byline = "Elena Fairweather"
+date_long = "December 12, 2026"
+date_medium = "Dec 12, 2026"
+date_short = "12/12/26"
+datetime_long = "2026-12-12T07:45:00-05:00"
+datetime_medium = "Dec 12, 2026 at 7:45 AM"
+datetime_short = "12/12/26, 7:45 AM"
+time_long = "7:45:00 AM EST"
+time_medium = "7:45:00 AM"
+time_short = "7:45 AM"
+avatar_src = ""
+body = '''
+<p>The path leaves the village behind the old mill and climbs slowly through the orchards. By the time the light turns gold, the valley has opened up below, one ridge folded behind another.<sup><a href="#fn1">1</a></sup></p>
+<figure><img src="media/hills.jpg" width="1600" height="900" alt="Layered hills under a low peach sun"><figcaption>Evening over the hills.</figcaption></figure>
+<h2>Where the path levels out</h2>
+<p>Halfway up there is a bench that someone has kept painted for years. Most people stop there, drink some water, and watch the swallows work the air above the hedges.</p>
+<blockquote><p>The hills look closer in the evening, as if the light had pulled them in.</p></blockquote>
+<h3>A note for next time</h3>
+<p>I keep the same short list in my phone for every walk like this one:</p>
+<pre><code>Water, a light jacket, the paper map in case the signal drops, and an hour more than the sign says it takes.</code></pre>
+<p>Coming down, the first lamps were on in the village, and the bakery had already pulled its shutters halfway.</p>
+<div class="footnotes"><hr><ol><li id="fn1"><p>The mill closed in 1962; the wheel still turns when the stream is high.</p></li></ol></div>
+'''
+
+[expect.footnotes]
+keep_with_word = true
+
+[expect.footnotes.notes]
+"1" = "The mill closed in 1962; the wheel still turns when the stream is high."

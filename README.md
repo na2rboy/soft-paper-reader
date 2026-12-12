@@ -25,13 +25,22 @@ soft black text in light mode, and Catppuccin Frappé blue-grey in dark mode.
   column, WordPress and Ghost galleries become rows of tiles, Substack embedded
   posts and Ghost link previews become quiet cards, and web-only buttons and
   subscribe forms are hidden.
+- Long lines in code boxes wrap instead of scrolling sideways, so a prompt or a
+  command shared in an article can be read in full.
 - Untitled posts, such as Mastodon posts, show the date in place of a title.
 
 ## Install
 
-Download the ZIP from the latest release, unzip it, and double-click
-`Soft Paper Reader.nnwtheme`. NetNewsWire asks whether to add the theme; then choose
-it under **Settings → General → Article Theme**.
+Download the ZIP from the [latest release](https://github.com/na2rboy/soft-paper-reader/releases/latest),
+unzip it, and double-click `Soft Paper Reader.nnwtheme`. NetNewsWire asks whether to
+add the theme; then choose it under **Settings → General → Article Theme**.
+
+On a Mac, iPhone or iPad with NetNewsWire, you can instead paste this into Safari's
+address bar, and NetNewsWire offers to add the theme:
+
+```
+netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fna2rboy%2Fsoft-paper-reader%2Freleases%2Flatest%2Fdownload%2FSoft.Paper.Reader.nnwtheme.zip
+```
 
 To build the ZIP yourself, run `npx nnw-theme@2 package` (Node.js required). It
 writes the ZIP to `dist/`.
@@ -47,7 +56,10 @@ the footnote script at the end of each.
 `fixtures/` holds test articles modeled on WordPress, Ghost, Substack, Medium,
 Mastodon, a podcast and Media RSS. The WordPress and Substack ones are also checked
 as FreshRSS and Miniflux deliver them, and both require footnote numbers to stay
-with their word.
+with their word. `showcase.toml` is a plain sample article with an original
+illustration in `fixtures/media/`; the marketplace image,
+`screenshots/theme-preview.png`, is made from it with
+`npx nnw-theme@2 screenshot --fixture showcase --card --promote`.
 
 ```sh
 npx nnw-theme@2 preview   # live preview gallery that rebuilds on save
