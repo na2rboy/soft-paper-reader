@@ -24,6 +24,13 @@
   --highlight: #e8d6bf;       /* yellow at 20% over base, flattened */
   --rule: #d1c9c2;            /* --ctp-surface1 */
   --rule-strong: #cac1b9;     /* --ctp-surface2 */
+  /* Notes, tips and warnings: Rosé Pine Dawn hues darkened to about 4.6:1 on
+     the quote surface, so the bold title reads as text, not just a color. */
+  --alert-note: #276780;      /* pine/blue, 4.6:1 */
+  --alert-tip: #3a694e;       /* green, 4.7:1 */
+  --alert-important: #685a76; /* lavender, 4.7:1 */
+  --alert-warning: #81561d;   /* gold, 4.7:1 */
+  --alert-caution: #8c4d5f;   /* love/rose, 4.6:1 */
   --measure: 40rem;
   --body-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --display-font: "Source Serif 4", "Source Serif Pro", ui-serif, "New York", Georgia, serif;
@@ -50,6 +57,12 @@
     --highlight: #4f5044;
     --rule: #51566c;
     --rule-strong: #62677e;
+    /* Catppuccin Frappé, 5.2-8.6:1 on the quote surface. */
+    --alert-note: #8caaee;
+    --alert-tip: #a6d189;
+    --alert-important: #ca9ee6;
+    --alert-warning: #e5c890;
+    --alert-caution: #e78284;
   }
 }
 
@@ -276,9 +289,28 @@ pre code {
   padding: 0;
 }
 
-img, video, audio, iframe {
+img, video, audio {
   height: auto;
   max-width: 100%;
+}
+
+/* Embeds keep the height the publisher gave them: height: auto would collapse
+   an iframe to 150px. Video players fill the column at 16:9 instead. */
+iframe {
+  max-width: 100%;
+}
+
+.articleBody iframe:is(
+  [src*="youtube.com/embed"], [src*="youtube-nocookie.com/embed"],
+  [src*="player.vimeo.com"], [src*="dailymotion.com/embed"],
+  [src*="player.twitch.tv"], [src*="embed.ted.com"], [src*="schema=video"]
+),
+.articleBody .wp-block-embed.is-type-video iframe,
+.articleBody .kg-embed-card iframe,
+.nnw-enclosure-video iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  width: 100%;
 }
 
 img { border-radius: 0.3rem; }
@@ -442,6 +474,47 @@ figure { margin-inline: 0; }
 }
 
 .articleBody .kg-toggle-card-icon { display: none; }
+
+/* Notes, tips and warnings: GitHub's [!NOTE] alerts and the admonitions of
+   docs sites (Python-Markdown, MkDocs, Sphinx). A colored bar and a bold title
+   in the same color, on the quote surface. */
+.articleBody .markdown-alert,
+.articleBody .admonition {
+  --alert: var(--alert-note);
+  background: var(--quote-surface);
+  border-left: 3px solid var(--alert);
+  border-radius: 0 0.4rem 0.4rem 0;
+  margin-block: 1.15em;
+  padding: 0.7em 1.1em;
+}
+
+.articleBody :is(.markdown-alert, .admonition) > :first-child { margin-top: 0; }
+.articleBody :is(.markdown-alert, .admonition) > :last-child { margin-bottom: 0; }
+
+.articleBody :is(.markdown-alert-title, .admonition-title) {
+  align-items: center;
+  color: var(--alert);
+  display: flex;
+  font-family: var(--ui-font);
+  font-size: 0.9em;
+  font-weight: 700;
+  gap: 0.45em;
+  margin: 0 0 0.35em;
+}
+
+.articleBody :is(.markdown-alert-title, .admonition-title) + * { margin-top: 0; }
+
+.articleBody .markdown-alert-title svg {
+  fill: currentColor;
+  flex: none;
+  height: 1em;
+  width: 1em;
+}
+
+.articleBody :is(.markdown-alert-tip, .admonition:is(.tip, .hint, .success, .check, .done)) { --alert: var(--alert-tip); }
+.articleBody :is(.markdown-alert-important, .admonition:is(.important, .abstract, .summary, .question, .example)) { --alert: var(--alert-important); }
+.articleBody :is(.markdown-alert-warning, .admonition:is(.warning, .attention)) { --alert: var(--alert-warning); }
+.articleBody :is(.markdown-alert-caution, .admonition:is(.caution, .danger, .error, .failure, .bug)) { --alert: var(--alert-caution); }
 
 .articleBody .kg-toggle-heading-text { margin-top: 0; }
 

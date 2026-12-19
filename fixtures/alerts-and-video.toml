@@ -1,0 +1,35 @@
+# Soft Paper Reader fixture: notes, tips and warnings, and video embeds.
+# Markup: GitHub-style alerts (as cmark-gfm and GitHub Pages write them), a
+#   Python-Markdown/MkDocs admonition, a YouTube iframe with only width and height,
+#   and a non-video embed whose own height has to be kept.
+# Text and links are synthetic.
+
+byline = 'Sam Example'
+date_long = 'December 19, 2026'
+date_medium = 'Dec 19, 2026'
+date_short = '12/19/26'
+dateline_style = 'articleDateline'
+datetime_long = 'December 19, 2026 at 9:30:00 AM'
+datetime_medium = 'Dec 19, 2026 at 9:30 AM'
+datetime_short = '12/19/26, 9:30 AM'
+feed_link = 'https://example.org/'
+feed_link_title = 'Example Docs'
+preferred_link = 'https://example.org/notes-and-video'
+time_long = '9:30:00 AM EST'
+time_medium = '9:30:00 AM'
+time_short = '9:30 AM'
+title = 'Notes, tips and warnings, with a video'
+body = '''
+<p>Each kind of alert gets its own color.</p>
+<div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto">Useful information that readers should know, even when skimming.</p></div>
+<div class="markdown-alert markdown-alert-tip" dir="auto"><p class="markdown-alert-title" dir="auto">Tip</p><p dir="auto">Helpful advice for doing things better or more easily.</p></div>
+<div class="markdown-alert markdown-alert-important" dir="auto"><p class="markdown-alert-title" dir="auto">Important</p><p dir="auto">Key information readers need to know to achieve their goal.</p></div>
+<div class="markdown-alert markdown-alert-warning" dir="auto"><p class="markdown-alert-title" dir="auto">Warning</p><p dir="auto">Urgent info that needs immediate attention to avoid problems.</p></div>
+<div class="markdown-alert markdown-alert-caution" dir="auto"><p class="markdown-alert-title" dir="auto">Caution</p><p dir="auto">Advises about risks or negative outcomes of certain actions.</p></div>
+<div class="admonition danger"><p class="admonition-title">Danger</p><p>An MkDocs admonition, styled like a caution.</p></div>
+<p>A YouTube embed with only its width and height:</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/xxxxxxxxxxx" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+<p>A chart embed keeps its own height:</p>
+<iframe src="https://example.org/charts/1/" width="600" height="420" frameborder="0" scrolling="no"></iframe>
+<p>The end.</p>
+'''
