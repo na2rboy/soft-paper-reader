@@ -11,9 +11,9 @@
 	<key>CreatorName</key>
 	<string>na2rboy</string>
 	<key>Version</key>
-	<integer>4</integer>
+	<integer>5</integer>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1.1</string>
+	<string>1.2.0</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2026 na2rboy</string>
 </dict>
